@@ -30,6 +30,42 @@
     ];
   };
 
+  services.syncthing = {
+    enable = true;
+    user = "aos";
+    group = config.users.users.aos.group;
+    dataDir = config.users.users.aos.home;
+    configDir = "${config.users.users.aos.home}/.local/state/syncthing";
+    guiAddress = "127.0.0.1:8384";
+    openDefaultPorts = false;
+
+    # Keep UI-managed pairing and shares until the cluster identity is known.
+    overrideDevices = false;
+    overrideFolders = false;
+    settings.options = {
+      globalAnnounceEnabled = false;
+      localAnnounceEnabled = false;
+      relaysEnabled = false;
+      natEnabled = false;
+      urAccepted = -1;
+      listenAddresses = [
+        "tcp://0.0.0.0:22000"
+        "quic://0.0.0.0:22000"
+      ];
+    };
+
+    settings.devices.cluster = {
+      id = "WDKZQPR-IX3CGRL-4JZXUEV-W3HFSCX-PIGNY5B-OEQ4AV3-3KWRJZH-BB5Q4AO";
+      addresses =  [ "tcp://192.168.10.5:22000" "quic://192.168.10.5:22000" ];
+    };
+
+    settings.folders."pi-sessions" = {
+      path = "/home/aos/.pi/agent/sessions";
+      type = "sendonly";
+      devices = [ "cluster" ];
+    };
+  };
+
   services.avahi.enable = true;
   services.avahi.nssmdns4 = true;
 

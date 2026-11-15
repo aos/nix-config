@@ -25,6 +25,43 @@ nvim +PlugInstall +PlugClean! +qall
 home-manager switch --flake .#aos@tower
 ```
 
+### Tower session sync
+
+Syncthing runs as `aos`, with its GUI at http://127.0.0.1:8384 and state in
+`~/.local/state/syncthing`. It connects directly to the Kubernetes receiver;
+no NAS mount is needed. Discovery, relays, and NAT traversal are disabled;
+no inbound firewall ports are opened. Requires the Syncthing deployment in
+and LAN access or approved Tailscale subnet routes.
+
+```sh
+systemctl status syncthing syncthing-init
+```
+
+After deploying the cluster receiver:
+
+```sh
+kubectl -n default get service syncthing-sync
+kubectl -n default port-forward service/syncthing 8385:8384
+```
+
+1. Open the tower GUI on port 8384 and cluster GUI on port 8385. Set GUI
+   usernames/passwords on both; keep cluster GUI TLS disabled for its probes.
+2. Pair both devices using **Actions > Show ID**. On tower, use the cluster
+   address `tcp://<EXTERNAL-IP>:22000` (optionally also
+   `quic://<EXTERNAL-IP>:22000`), not `dynamic`.
+3. On tower, add `/home/aos/.pi/agent/sessions` with folder ID `pi-sessions`,
+   type **Send Only**, and share it with the cluster device.
+4. Accept it in the cluster GUI at `/sync/pi-sessions` as **Receive Only**.
+   Disable discovery, relays, and NAT traversal there too. Remove unused
+   default folders on both devices.
+
+Pairing and shares are UI-managed and survive rebuilds. Sync only `sessions/`,
+not all of `~/.pi/agent/`. Sessions can contain sensitive data. Source deletions
+propagate; enable receiver file versioning and keep NAS backups.
+
+Verify both devices report **Up to Date** after a session changes. Restart
+`sudo systemctl restart syncthing syncthing-init` and confirm the share remains.
+
 ### Yubikey
 
 1. Import the public key: `gpg --import gpg-public-key-$KEYID.asc`
