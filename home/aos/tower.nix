@@ -32,11 +32,11 @@ in
     slack
     libreoffice
     vlc
-    obsidian
 
     katrain
 
     # freecad # missing from nixos cache
+    # solidcraft # https://github.com/NixOS/nixpkgs/pull/573809
     # prusa-slicer
     # betaflight-configurator
 

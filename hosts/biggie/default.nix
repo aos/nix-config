@@ -21,7 +21,7 @@
 
     ../../modules/nixos/weechat.nix
 
-    ../../modules/nixos/ml.nix
+    # ../../modules/nixos/ml.nix
 
     ./nixos/configuration.nix
     ./nixos/postgres.nix
@@ -34,7 +34,7 @@
   services.tailscale = {
     useRoutingFeatures = "server";
     extraSetFlags = [
-      "--advertise-exit-node"
+      "--advertise-exit-node=false"
       "--advertise-routes=192.168.8.0/24"
     ];
   };
@@ -53,5 +53,5 @@
 
   networking.firewall.allowedTCPPorts = [ 443 ];
 
-  deployment.buildOnTarget = false;
+  deployment.buildOnTarget = true;
 }

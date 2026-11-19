@@ -58,6 +58,10 @@ require("lazy").setup({
   rocks = {
     enabled = false,
   },
+  dev = {
+    path = '~/src',
+    fallback = true,
+  },
   spec = {
     'neovim/nvim-lspconfig',
     { 'nvim-treesitter/nvim-treesitter', branch = 'main', lazy = false, build = ':TSUpdate' },
@@ -67,6 +71,16 @@ require("lazy").setup({
     'tpope/vim-surround',
     'tpope/vim-unimpaired',
     { 'julienvincent/hunk.nvim', cmd = { 'DiffEditor' }, dependencies = { 'MunifTanjim/nui.nvim' }, opts = {} },
+    { 'aos/obs.nvim',
+      dev = true,
+      opts = {
+        map = { model = 'openai-codex/gpt-6.2-sol', thinking = 'high' },
+        search = {
+          model = 'openrouter/deepseek/deepseek-v4.1-flash-1017',
+          thinking = 'low',
+        },
+      }
+    },
     -- colorscheme
     'aos/vim-ascetic',
   },
@@ -201,6 +215,7 @@ vim.api.nvim_create_autocmd('TextYankPost', {
 vim.api.nvim_set_hl(0, "SnacksPickerDir", { link = "Comment" })
 
 require('snacks').setup({
+  input = { enabled = true },
   explorer = { enabled = true },
   picker = {
     sources = {

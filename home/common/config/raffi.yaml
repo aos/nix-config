@@ -9,6 +9,6 @@ launchers:
       swappy -f $file
     icon: draw-arrow
   bluetooth:
-    description: Connect to Airpods
-    binary: btw
+    description: Bluetooth
+    binary: bluetui
     icon: draw-star
